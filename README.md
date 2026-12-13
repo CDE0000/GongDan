@@ -18,35 +18,38 @@
 
 ## 安装
 
-WorkBuddy 从技能目录读取技能。把整个仓库复制进技能目录即可，不需要打包或注册。
+在 WorkBuddy 里**新开一个会话**，把下面这句发出去就行，不用打开终端：
 
-**全局（所有项目可用）**
+> 安装技能：https://github.com/CDE0000/ccl-dispatch-form-triage
+
+它会把这个仓库装进 `~/.workbuddy/skills/ccl-dispatch-form-triage/`，并顺带确认跑脚本要用的 Python 依赖。
+
+**安装完成后：**
+
+1. **再开一个新会话**。技能只在新会话里加载，刚装完的那个会话看不到它。
+2. 说「列出已安装的技能」，能在列表里看到 `ccl-dispatch-form-triage` 就是装好了。
+3. 之后直接把 PDF 发给它，说：「把这份调胶发工单按胶系拆开，日期升序，识别不准的单列出来」。
+
+**碰到问题时：**
+
+| 情况 | 怎么办 |
+|---|---|
+| 脚本报 `ModuleNotFoundError: No module named 'pymupdf'` | 说一句「装一下 pymupdf」 |
+| 只想给某个项目用，不想全局生效 | 说「装到当前项目的 .workbuddy/skills 下」 |
+| 不确定装没装成功 | 说「列出已安装的技能」核对 |
+
+### 手动安装（可选）
+
+需要自己动手、或想固定版本时：
 
 ```bash
 git clone https://github.com/CDE0000/ccl-dispatch-form-triage.git
 mkdir -p ~/.workbuddy/skills
 cp -r ccl-dispatch-form-triage ~/.workbuddy/skills/
-```
-
-Windows 上技能目录是：
-
-```
-C:\Users\<你的用户名>\.workbuddy\skills\ccl-dispatch-form-triage\
-```
-
-复制完成后目录里应当是 `SKILL.md` 与 `references/`、`scripts/`、`tests/` 并列。**新开一个会话**才会加载到该技能。
-
-**只对某个项目生效**：改放到该项目下的 `.workbuddy\skills\` 里，结构相同。
-
-依赖只有 Python 与 pymupdf：
-
-```bash
 python -m pip install pymupdf
 ```
 
-WorkBuddy 自带的 Python 环境同样适用。若脚本报 `ModuleNotFoundError: No module named 'pymupdf'`，就是这一步没装，或运行环境被重置过，重装一次即可。
-
-**怎么触发**：新会话里直接说「按胶系把这份调胶发工单拆开，日期升序，识别不准的单列出来」，或点名 `ccl-dispatch-form-triage`。
+Windows 上技能目录是 `C:\Users\<你的用户名>\.workbuddy\skills\`。复制完成后，目录里应当是 `SKILL.md` 与 `references/`、`scripts/`、`tests/` 并列；少一层或多一层都不行。
 
 ## 快速跑通
 
