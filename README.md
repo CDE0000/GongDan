@@ -20,7 +20,7 @@
 
 在 WorkBuddy 里**新开一个会话**，把下面这句发出去就行，不用打开终端：
 
-> 安装技能：https://github.com/CDE0000/ccl-dispatch-form-triage
+> 安装技能：https://github.com/CDE0000/GongDan
 
 它会把这个仓库装进 `~/.workbuddy/skills/ccl-dispatch-form-triage/`，并顺带确认跑脚本要用的 Python 依赖。
 
@@ -43,9 +43,9 @@
 需要自己动手、或想固定版本时：
 
 ```bash
-git clone https://github.com/CDE0000/ccl-dispatch-form-triage.git
+git clone https://github.com/CDE0000/GongDan.git
 mkdir -p ~/.workbuddy/skills
-cp -r ccl-dispatch-form-triage ~/.workbuddy/skills/
+cp -r GongDan ~/.workbuddy/skills/ccl-dispatch-form-triage
 python -m pip install pymupdf
 ```
 
