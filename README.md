@@ -1,6 +1,6 @@
 # ccl-dispatch-form-triage
 
-把一叠扫描版《调胶发工单》按胶系拆成「一个胶系一份 PDF、份内按日期升序」的 Codex 技能。
+把一叠扫描版《调胶发工单》按胶系拆成「一个胶系一份 PDF、份内按日期升序」的 WorkBuddy 技能。
 
 核心不是 OCR，而是**不猜**：手写日期必须与批号内嵌日期互相印证；读不出的页挂起等人工裁决，绝不塞进排序里。
 
@@ -18,16 +18,35 @@
 
 ## 安装
 
+WorkBuddy 从技能目录读取技能。把整个仓库复制进技能目录即可，不需要打包或注册。
+
+**全局（所有项目可用）**
+
 ```bash
-# 在 Codex 中
-使用 $skill-installer 安装 https://github.com/CDE0000/ccl-dispatch-form-triage
+git clone https://github.com/CDE0000/ccl-dispatch-form-triage.git
+mkdir -p ~/.workbuddy/skills
+cp -r ccl-dispatch-form-triage ~/.workbuddy/skills/
 ```
+
+Windows 上技能目录是：
+
+```
+C:\Users\<你的用户名>\.workbuddy\skills\ccl-dispatch-form-triage\
+```
+
+复制完成后目录里应当是 `SKILL.md` 与 `references/`、`scripts/`、`tests/` 并列。**新开一个会话**才会加载到该技能。
+
+**只对某个项目生效**：改放到该项目下的 `.workbuddy\skills\` 里，结构相同。
 
 依赖只有 Python 与 pymupdf：
 
 ```bash
-pip install pymupdf
+python -m pip install pymupdf
 ```
+
+WorkBuddy 自带的 Python 环境同样适用。若脚本报 `ModuleNotFoundError: No module named 'pymupdf'`，就是这一步没装，或运行环境被重置过，重装一次即可。
+
+**怎么触发**：新会话里直接说「按胶系把这份调胶发工单拆开，日期升序，识别不准的单列出来」，或点名 `ccl-dispatch-form-triage`。
 
 ## 快速跑通
 
