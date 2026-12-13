@@ -1,4 +1,4 @@
-# ccl-dispatch-form-triage
+# GongDan
 
 把一叠扫描版《调胶发工单》按胶系拆成「一个胶系一份 PDF、份内按日期升序」的 WorkBuddy 技能。
 
@@ -22,12 +22,12 @@
 
 > 安装技能：https://github.com/CDE0000/GongDan
 
-它会把这个仓库装进 `~/.workbuddy/skills/ccl-dispatch-form-triage/`，并顺带确认跑脚本要用的 Python 依赖。
+它会把这个仓库装进 `~/.workbuddy/skills/GongDan/`，并顺带确认跑脚本要用的 Python 依赖。
 
 **安装完成后：**
 
 1. 直接就能用，不用重开会话——技能清单是每轮重新扫描技能目录的。把 PDF 发过去，说：「把这份调胶发工单按胶系拆开，日期升序，识别不准的单列出来」。
-2. 想确认装没装上，说「列出已安装的技能」，列表里有 `ccl-dispatch-form-triage` 就行。
+2. 想确认装没装上，说「列出已安装的技能」，列表里有 `GongDan` 就行。
 3. 万一当前会话怎么都不认（少见），再新开一个会话兜底；技能的显示名等元数据改动，可能要新会话才刷新。
 
 **碰到问题时：**
@@ -46,7 +46,7 @@
 ```bash
 git clone https://github.com/CDE0000/GongDan.git
 mkdir -p ~/.workbuddy/skills
-cp -r GongDan ~/.workbuddy/skills/ccl-dispatch-form-triage
+cp -r GongDan ~/.workbuddy/skills/GongDan
 python -m pip install pymupdf
 ```
 
